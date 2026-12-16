@@ -1,13 +1,12 @@
 #pragma once
 #include "pieces/Piece.h"
 #include "Move.h"
-#include <memory>
 #include <vector>
 
 
 class Board{
   private:
-  std::unique_ptr<Piece> grid[8][8];
+  Piece* grid[8][8] = {};
 
   public:
   Board();
