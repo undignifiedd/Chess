@@ -1,0 +1,35 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build chess",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-std=c++17",
+                "-I.",
+                "-Ipieces",
+                "main.cpp",
+                "Board.cpp",
+                "pieces/Bishop.cpp",
+                "pieces/King.cpp",
+                "pieces/Knight.cpp",
+                "pieces/Pawn.cpp",
+                "pieces/Piece.cpp",
+                "pieces/Queen.cpp",
+                "pieces/Rook.cpp",
+                "-o",
+                "chess.exe"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": "$gcc"
+        }
+    ]
+}
