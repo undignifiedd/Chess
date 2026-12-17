@@ -15,5 +15,7 @@ class Board{
   bool isEmpty(int row, int col) const;
   Piece* getPieceAt (int row, int col) const;
   void makeMove (Move& move);
+  void undoMove (Move& move);
   std::vector<Position> getLegalMoves(const Piece& piece) const;
+  ~Board();
 };

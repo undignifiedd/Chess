@@ -64,3 +64,22 @@ void Board::makeMove(Move& move){
     // 3. keep the piece's own row/col in sync
     grid[move.to.row][move.to.col]->setPosition(move.to.row, move.to.col);
 }
+
+
+void Board::undoMove(Move& move){
+ grid[move.from.row][move.from.col] = grid[move.to.row][move.to.col];
+ grid[move.to.row][move.to.col] = move.captured;
+
+ grid[move.from.row][move.from.col]->setPosition(move.from.row,move.from.col);
+}
+
+
+Board:: ~Board(){
+  for (int i=0;i<8;i++){
+    for (int j=0;j<8;j++){
+      if (grid[i][j]!= nullptr){
+        delete(grid[i][j]);
+      }
+    }
+  }
+}
