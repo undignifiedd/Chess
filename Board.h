@@ -10,6 +10,8 @@ class Board{
 
   public:
   Board();
+  Board(const Board&) = delete;
+  Board& operator=(const Board&) = delete;
 
   bool inBounds(int row, int col) const;
   bool isEmpty(int row, int col) const;

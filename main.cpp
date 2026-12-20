@@ -1,6 +1,8 @@
 #include <iostream>
 #include "Board.h"
 #include "Move.h"
+#include "structures/Stack.h"
+#include "structures/LinkedList.h"
 using namespace std;
 
 void show(Board& b, int r, int c) {
@@ -14,38 +16,22 @@ void show(Board& b, int r, int c) {
 int main() {
     Board board;
 
-    // Test 1: normal move + undo
-    cout << "--- Test 1 ---" << endl;
-    Move m;
-    m.from.row = 1; m.from.col = 4;
-    m.to.row = 3;   m.to.col = 4;
+    LinkedList<int> list;
+list.add(1); list.add(2); list.add(3);
+cout << list.getCurrent() << endl;   // 3
+list.moveBackward(); list.moveBackward();
+cout << list.getCurrent() << endl;   // 1
+list.moveBackward();                 // stays on 1 (at the head)
+cout << list.getCurrent() << endl;   // 1
+list.moveForward();
+cout << list.getCurrent() << endl;   // 2
 
-    cout << "before:" << endl;
-    show(board, 1, 4); show(board, 3, 4);
+list.removeLast();                   // removes 3
+list.removeLast();                   // removes 2 (current was on it)
+list.removeLast();                   // removes 1, list is now empty
+cout << list.getSize() << endl;      // 0
 
-    board.makeMove(m);
-    cout << "after makeMove:" << endl;
-    show(board, 1, 4); show(board, 3, 4);
-
-    board.undoMove(m);
-    cout << "after undoMove:" << endl;
-    show(board, 1, 4); show(board, 3, 4);
-
-    // Test 2: capture + undo
-    cout << "--- Test 2 ---" << endl;
-    Move c;
-    c.from.row = 1; c.from.col = 4;
-    c.to.row = 7;   c.to.col = 4;
-
-    Piece* king = board.getPieceAt(7, 4);
-
-    board.makeMove(c);
-    cout << "captured is the king? " << (c.captured == king ? "YES" : "NO") << endl;
-    show(board, 1, 4); show(board, 7, 4);
-
-    board.undoMove(c);
-    cout << "king restored? " << (board.getPieceAt(7, 4) == king ? "YES" : "NO") << endl;
-    show(board, 1, 4); show(board, 7, 4);
-
+try { list.removeLast(); }
+catch (const std::runtime_error& e) { cout << e.what() << endl; }
     return 0;
 }
