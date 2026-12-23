@@ -13,14 +13,17 @@ class Board;  //reference to the board so that the Piece can know the rough cond
 class Piece{
   protected:
   char color;
+  char symbol;
   int row;
   int col;
+  bool hasMoved = false;
+
   void addMoves(const Board& board, const int directions[][2], int numDirs,
               std::vector<Position>& moves, bool slide) const;
 
   public:
-    Piece(char color, int row,  int col)
-    : color(color), row(row), col(col){}
+    Piece(char color, int row,  int col, char symbol)
+    : color(color), row(row), col(col), symbol(symbol){}
     
   virtual ~Piece() = default;
 
@@ -45,7 +48,17 @@ class Piece{
     row = r;
     col = c;
   }
+
+  bool getHasMoved(){
+    return hasMoved;
+  }
+
+  void setHasMoved(bool answer){
+    hasMoved = answer;
+  }
+
   virtual std::vector<Position> getPossibleMoves(const Board &board) const = 0;
+  virtual char getSymbol() const = 0;
 
 
 };

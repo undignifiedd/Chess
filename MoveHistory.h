@@ -18,6 +18,7 @@ class MoveHistory{
     while (!playHistory.isEmpty()){
       Move m = playHistory.pop();
       delete m.captured;
+      delete m.pawnPromoted;
     }
   }
 

@@ -27,6 +27,13 @@ std::vector<Position> Pawn::getPossibleMoves(const Board & board) const{
          moves.push_back({r,c});
       }
     }
+
+    //en passant
+    Position target = board.getEnPassantTarget();
+      const Piece* beside = board.getPieceAt(row,c);
+      if (target.row == r && target.col == c && beside!=nullptr &&
+          beside->getSymbol() == 'P' && beside->getColor() != color){
+         moves.push_back({r,c});
   }
 
   return moves;

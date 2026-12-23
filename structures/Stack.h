@@ -11,7 +11,7 @@
       top = nullptr;
     }
       Stack(const Stack&) = delete;
-    Stack& operator=(const Sta  ck&) = delete;
+    Stack& operator=(const Stack&) = delete;
 
     ~Stack(){
       while (!isEmpty()){

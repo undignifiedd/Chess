@@ -4,8 +4,14 @@
 class Rook: public Piece{
 
   public:
-  Rook(char color, int row, int col):
-  Piece(color,row,col){}
+  Rook(char color, int row, int col,char symbol):
+  Piece(color,row,col,symbol){}
 
   std::vector<Position> getPossibleMoves(const Board & board) const override;
+
+  
+  char getSymbol() const override{
+    return symbol;
+  }
+  
 };

@@ -3,6 +3,7 @@
 #include "Move.h"
 #include "structures/Stack.h"
 #include "structures/LinkedList.h"
+#include "MoveHistory.h"
 using namespace std;
 
 void show(Board& b, int r, int c) {
@@ -15,23 +16,45 @@ void show(Board& b, int r, int c) {
 
 int main() {
     Board board;
+  MoveHistory history;
+  char turn = 'W';
+  bool running = true;
 
-    LinkedList<int> list;
-list.add(1); list.add(2); list.add(3);
-cout << list.getCurrent() << endl;   // 3
-list.moveBackward(); list.moveBackward();
-cout << list.getCurrent() << endl;   // 1
-list.moveBackward();                 // stays on 1 (at the head)
-cout << list.getCurrent() << endl;   // 1
-list.moveForward();
-cout << list.getCurrent() << endl;   // 2
+  Board test;
+  Move m1; Move m2; Move m3; Move m4;
 
-list.removeLast();                   // removes 3
-list.removeLast();                   // removes 2 (current was on it)
-list.removeLast();                   // removes 1, list is now empty
-cout << list.getSize() << endl;      // 0
+  m1.from ={1,5}; m1.to = {2,5};
+  m2.from = {6,4}; m2.to = {4,4};
+  m3.from = {1,6};m3.to = {3,6};
+  m4.from = {7,3}; m4.to = {3,7};
 
-try { list.removeLast(); }
-catch (const std::runtime_error& e) { cout << e.what() << endl; }
+  cout<<test.hasAnyLegalMove('W');
+
+  test.makeMove(m1);
+  test.makeMove(m2);
+  test.makeMove(m3);
+  test.makeMove(m4);
+
+  cout<<test.isInCheck('W');
+  cout<<test.hasAnyLegalMove('W');
+
+  /*while (running){
+
+    // 1. show the board
+
+    // 2. read input for the player whose turn it is
+
+    // 3. handle commands (undo, quit)
+
+    // 4. validate the move
+
+    // 5. play it: board.makeMove(m); history.recordMove(m);
+
+    // 6. check if the game is over
+
+    // 7. switch the turn
+    turn = (turn == 'W') ? 'B' : 'W';
+  }
+    */
     return 0;
 }
